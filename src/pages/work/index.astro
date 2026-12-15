@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Work" description="Case studies and other projects.">
+  <h1>Work</h1>
+  <ul class="entry-list">
+    {
+      entries.map((entry) => (
+        <li>
+          <h2>
+            <a href={`/work/${entry.id}/`}>{entry.data.title}</a>
+          </h2>
+          <p class="muted">
+            {entry.data.role}, {entry.data.period}
+          </p>
+          <p>{entry.data.summary}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

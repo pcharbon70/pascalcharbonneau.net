@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+
+const posts = (await getCollection('writing')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<Base title="Writing" description="Technical writing.">
+  <h1>Writing</h1>
+  <ul class="entry-list">
+    {
+      posts.map((post) => (
+        <li>
+          <h2>
+            <a href={`/writing/${post.id}/`}>{post.data.title}</a>
+          </h2>
+          <p class="muted">
+            <FormattedDate date={post.data.pubDate} />
+          </p>
+          <p>{post.data.description}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

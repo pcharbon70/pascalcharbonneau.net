@@ -1,0 +1,13 @@
+# Response headers for Cloudflare. See "Deployment" in the README.
+
+/*
+  # Nothing loads unless listed here. There is no script-src, so no JavaScript
+  # runs; add one deliberately if a page ever needs a script.
+  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Astro puts a content hash in these file names, so they can be cached for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,0 +1,166 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const featured = (await getCollection('work', ({ data }) => data.featured)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const posts = (await getCollection('writing'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 4);
+
+const profiles = [site.links.github, site.links.linkedin].filter((url) => url !== null);
+const home = new URL('/', Astro.site).href;
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    url: home,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: {
+      '@type': 'Person',
+      name: site.name,
+      url: home,
+      sameAs: profiles,
+    },
+  },
+];
+---
+
+<Base ogType="profile">
+  <script
+    slot="head"
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(structuredData)}
+  />
+
+  <section aria-labelledby="hero-heading">
+    <h1 id="hero-heading">{site.name}</h1>
+    <p><strong>{site.role}</strong></p>
+    <p>{site.claim}</p>
+    <p class="muted">{site.proof}</p>
+    {
+      featured[0] && (
+        <p>
+          <a href={`/work/${featured[0].id}/`}>See the work</a>
+        </p>
+      )
+    }
+  </section>
+
+  {
+    featured.length > 0 && (
+      <section aria-labelledby="work-heading">
+        <h2 id="work-heading">Selected work</h2>
+        <ul class="entry-list">
+          {featured.map((entry) => (
+            <li>
+              <h3>
+                <a href={`/work/${entry.id}/`}>{entry.data.title}</a>
+              </h3>
+              <p>{entry.data.summary}</p>
+              <ul class="tags" aria-label="Technologies">
+                {entry.data.stack.map((tech) => (
+                  <li>{tech}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <a href="/work/">All work</a>
+        </p>
+      </section>
+    )
+  }
+
+  {
+    site.experience.length > 0 && (
+      <section aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <ul class="entry-list">
+          {site.experience.map((job) => (
+            <li>
+              <h3>
+                {job.role},{' '}
+                {job.employerUrl ? <a href={job.employerUrl}>{job.employer}</a> : job.employer}
+              </h3>
+              <p class="muted">
+                {job.start} to {job.end}
+              </p>
+              <p>{job.summary}</p>
+              <ul class="tags" aria-label="Technologies">
+                {job.stack.map((tech) => (
+                  <li>{tech}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+        {
+          site.resume && (
+            <p>
+              <a href={site.resume}>Download resume (PDF)</a>
+            </p>
+          )
+        }
+      </section>
+    )
+  }
+
+  <section aria-labelledby="about-heading">
+    <h2 id="about-heading">About</h2>
+    {site.about.map((paragraph) => <p>{paragraph}</p>)}
+  </section>
+
+  {
+    posts.length > 0 && (
+      <section aria-labelledby="writing-heading">
+        <h2 id="writing-heading">Writing</h2>
+        <ul class="entry-list">
+          {posts.map((post) => (
+            <li>
+              <a href={`/writing/${post.id}/`}>{post.data.title}</a>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <a href="/writing/">All writing</a>
+        </p>
+      </section>
+    )
+  }
+
+  <section aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact</h2>
+    <ul>
+      {
+        site.email && (
+          <li>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+        )
+      }
+      {
+        site.links.linkedin && (
+          <li>
+            <a href={site.links.linkedin}>LinkedIn</a>
+          </li>
+        )
+      }
+      {
+        site.links.github && (
+          <li>
+            <a href={site.links.github}>GitHub</a>
+          </li>
+        )
+      }
+    </ul>
+  </section>
+</Base>

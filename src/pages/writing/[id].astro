@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writing');
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: CollectionEntry<'writing'>;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate } = post.data;
+const { Content } = await render(post);
+---
+
+<Base title={title} description={description} ogType="article">
+  <article>
+    <h1>{title}</h1>
+    <p class="muted">
+      <FormattedDate date={pubDate} />
+      {
+        updatedDate && (
+          <>
+            , updated <FormattedDate date={updatedDate} />
+          </>
+        )
+      }
+    </p>
+    <Content />
+  </article>
+  <p>
+    <a href="/writing/">All writing</a>
+  </p>
+</Base>

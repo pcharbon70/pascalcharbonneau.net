@@ -16,6 +16,7 @@ The structure follows [`docs/site-structure-plan.md`](docs/site-structure-plan.m
 | `npm run build` | Build the site to `dist/` |
 | `npm run preview` | Serve the built site locally |
 | `npm audit` | Check dependencies for known advisories |
+| `npm run og-image` | Re-render the link preview image |
 
 Requires Node 22.23.4 or later.
 
@@ -27,10 +28,25 @@ Requires Node 22.23.4 or later.
 | Case studies (`/work/<name>/`) | `src/content/work/*.md` |
 | Posts (`/writing/<name>/`) | `src/content/writing/*.md` |
 | Resume PDF | `public/`, then set `resume` in `src/data/site.ts` |
+| Link preview image | `scripts/og-image/template.html`, rendered to `public/og.png` |
 
 Frontmatter fields for case studies and posts are defined in `src/content.config.ts`.
 
 Text in `[square brackets]` is placeholder content. While `launched` is `false` in `src/data/site.ts`, every page carries a `noindex` tag; set it to `true` once the real content is in.
+
+## Link preview image
+
+`public/og.png` is the 1200 by 627 pixel image that LinkedIn, Slack and similar apps show when the site's address is pasted. Every page uses the same one.
+
+To change it, edit the text in `scripts/og-image/template.html`, then run:
+
+```sh
+npm run og-image
+```
+
+The script renders the template with headless Chrome or Chromium; set `CHROME_PATH` if it is not on the `PATH`. The image uses the fonts installed on the machine that renders it. If the role line changes, update `ogRole` in `src/data/site.ts` too, since it is the image's text alternative.
+
+The role line currently reads "Software Developer" as a stand-in until the hero's target role is decided.
 
 ## Quality checks
 

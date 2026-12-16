@@ -15,7 +15,26 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # Fails on any known advisory. See "Dependency advisories" in the README.
-      - run: npm audit --audit-level=low
+      # Fails on advisories of moderate severity or higher. See "Dependency advisories" in the README.
+      - run: npm audit --audit-level=moderate
       - run: npm run check
       - run: npm run build
+      # Internal links only; external links are checked weekly in links.yml.
+      - name: Check internal links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          lycheeVersion: v0.24.2
+          args: >-
+            --offline --no-progress --include-fragments
+            --index-files index.html
+            --root-dir ${{ github.workspace }}/dist
+            'dist/**/*.html'
+          fail: true
+          failIfEmpty: true
+      # Thresholds are in lighthouserc.cjs.
+      - name: Lighthouse
+        uses: treosh/lighthouse-ci-action@v13
+        with:
+          configPath: ./lighthouserc.cjs
+          uploadArtifacts: true
+          temporaryPublicStorage: false

@@ -1,0 +1,33 @@
+name: External links
+
+# External sites change on their own schedule, so their links are checked
+# weekly instead of on every pull request.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Check all links in the built site
+        uses: lycheeverse/lychee-action@v2
+        with:
+          lycheeVersion: v0.24.2
+          # The site's own domain is excluded: canonical and Open Graph URLs
+          # point at it, and they are covered by the internal check in ci.yml.
+          args: >-
+            --no-progress
+            --index-files index.html
+            --root-dir ${{ github.workspace }}/dist
+            --exclude '^https://pascalcharbonneau\.me'
+            'dist/**/*.html'
+          fail: true

@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers, serving the static build only. There is no Worker code.
+  "name": "pascalcharbonneau-net",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    "directory": "./dist",
+    // Serve dist/404.html with a 404 status for unknown paths.
+    "not_found_handling": "404-page"
+  }
+}

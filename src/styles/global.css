@@ -132,7 +132,8 @@ pre {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
-  margin: 0;
+  /* Offsets the link padding so link text lines up with the page edges. */
+  margin: 0 -0.5rem;
   padding: 0;
   list-style: none;
 }

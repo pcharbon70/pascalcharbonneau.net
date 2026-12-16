@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Lighthouse CI output
+.lighthouseci/
+
+# Cloudflare local dev state
+.wrangler/

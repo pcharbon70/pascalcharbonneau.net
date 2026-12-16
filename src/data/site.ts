@@ -8,6 +8,8 @@ export interface Experience {
   end: string;
   summary: string;
   stack: string[];
+  /** Slug of a case study in src/content/work/, linked from the entry. */
+  caseStudy?: string;
 }
 
 export const site = {
@@ -42,12 +44,49 @@ export const site = {
 
   experience: [
     {
-      role: '[Role title]',
-      employer: '[Employer]',
-      start: '[Year]',
-      end: '[Year or Present]',
-      summary: '[One or two sentences: what you owned, at what scale, with what outcome.]',
-      stack: ['[Technology]', '[Technology]'],
+      role: 'Software Engineer',
+      employer: 'Leco Industries',
+      start: '2018',
+      end: 'Present',
+      summary:
+        'Maintain the Sage accounting system and the C# production management systems, and design and build their replacement: a modern production management system with an Elixir back end and a Rust front end.',
+      stack: ['Elixir', 'Rust', 'C#', 'Sage'],
+    },
+    {
+      role: 'Software Engineer',
+      employer: 'Marinoni Cycles',
+      employerUrl: 'https://www.marinonicycles.com',
+      start: '2013',
+      end: '2017',
+      summary:
+        'Solo developer of a bespoke accounting system for bicycle manufacturing. Team lead on the B2B portal for distributors: wrote the REST API and designed the architecture of the React site.',
+      stack: ['C#', 'ASP.NET Core', 'React'],
+      caseStudy: 'marinoni-cycles',
+    },
+    {
+      role: 'Senior Software Developer',
+      employer: '[Company name in 1993 to 2001, and its link to L3Harris today]',
+      start: '1993',
+      end: '2001',
+      summary:
+        'Maintained the financial systems in C, and built internal systems for engineering change orders, project costing, engineering problem tracking and electronic timesheets.',
+      stack: ['ANSI C', 'Visual FoxPro', 'Outlook VBA'],
+      caseStudy: 'l3harris',
+    },
+    {
+      role: 'Junior Software Developer',
+      employer: 'Leco Industries',
+      start: '1989',
+      end: '1995',
+      summary:
+        'Maintained the accounting system and developed the production management system in xBase. Administered the Unix systems.',
+      stack: ['xBase', 'Unix'],
     },
   ] as Experience[],
 };
+
+// Labels for the `kind` field of case studies.
+export const workKinds = {
+  'open-source': 'Open source',
+  professional: 'Professional',
+} as const;

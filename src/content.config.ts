@@ -9,6 +9,9 @@ const work = defineCollection({
     // State the result, not the project name: "Payments API: 40% fewer failed charges".
     title: z.string(),
     summary: z.string(),
+    // Shown as a label on the card and the page. A reader weighs the two kinds
+    // differently: open source is checkable code, professional is business delivery.
+    kind: z.enum(['open-source', 'professional']),
     role: z.string(),
     period: z.string(),
     stack: z.array(z.string()).default([]),

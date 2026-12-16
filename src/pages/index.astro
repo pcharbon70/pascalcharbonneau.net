@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
+import { site, workKinds } from '../data/site';
 
 const featured = (await getCollection('work', ({ data }) => data.featured)).sort(
   (a, b) => a.data.order - b.data.order,
@@ -61,6 +61,7 @@ const structuredData = [
         <ul class="entry-list">
           {featured.map((entry) => (
             <li>
+              <p class="kind">{workKinds[entry.data.kind]}</p>
               <h3>
                 <a href={`/work/${entry.id}/`}>{entry.data.title}</a>
               </h3>
@@ -95,6 +96,11 @@ const structuredData = [
                 {job.start} to {job.end}
               </p>
               <p>{job.summary}</p>
+              {job.caseStudy && (
+                <p>
+                  <a href={`/work/${job.caseStudy}/`}>Read the case study</a>
+                </p>
+              )}
               <ul class="tags" aria-label="Technologies">
                 {job.stack.map((tech) => (
                   <li>{tech}</li>

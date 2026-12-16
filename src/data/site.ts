@@ -64,6 +64,15 @@ export const site = {
       caseStudy: 'marinoni-cycles',
     },
     {
+      role: 'Manager',
+      employer: 'Family bodega',
+      start: '2001',
+      end: '2013',
+      summary:
+        'Put my software career on hold after my mother died, to help my father run the family bodega. Ran purchasing, suppliers, staff scheduling and the books until the business was sold in 2013.',
+      stack: [],
+    },
+    {
       role: 'Senior Software Developer',
       employer: '[Company name in 1993 to 2001, and its link to L3Harris today]',
       start: '1993',

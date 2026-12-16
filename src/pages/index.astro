@@ -101,11 +101,13 @@ const structuredData = [
                   <a href={`/work/${job.caseStudy}/`}>Read the case study</a>
                 </p>
               )}
+              {job.stack.length > 0 && (
               <ul class="tags" aria-label="Technologies">
                 {job.stack.map((tech) => (
                   <li>{tech}</li>
                 ))}
               </ul>
+              )}
             </li>
           ))}
         </ul>

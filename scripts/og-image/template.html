@@ -1,0 +1,58 @@
+<!doctype html>
+<!--
+  Source for the link preview image, public/og.png (1200 by 627 pixels).
+  This file is not part of the site. Edit the text below, then run:
+    npm run og-image
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Link preview image</title>
+    <style>
+      /* Colours and fonts match src/styles/global.css. */
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 627px;
+        overflow: hidden;
+      }
+      body {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 96px;
+        border-left: 24px solid #0b4fa8;
+        background: #fdfdfc;
+        color: #1a1a1a;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      .name {
+        margin: 0;
+        font-size: 92px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+      }
+      .role {
+        margin: 20px 0 0;
+        font-size: 48px;
+        color: #555555;
+      }
+      .address {
+        position: absolute;
+        left: 120px;
+        bottom: 64px;
+        margin: 0;
+        font-size: 30px;
+        color: #0b4fa8;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="name">Pascal Charbonneau</p>
+    <p class="role">Software Developer</p>
+    <p class="address">pascalcharbonneau.me</p>
+  </body>
+</html>

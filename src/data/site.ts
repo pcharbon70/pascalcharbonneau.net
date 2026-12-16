@@ -23,6 +23,10 @@ export const site = {
   claim: '[One provable claim: what you build, for whom, with what result.]',
   proof: '[Proof line: years of experience, domain, named employers.]',
 
+  // Role line shown on the link preview image (public/og.png), used as its
+  // text alternative. Keep it in step with scripts/og-image/template.html.
+  ogRole: 'Software Developer',
+
   // About: one short paragraph on how you work and what you are looking for.
   about: ['[How you work, what you are looking for, and what you value in a team.]'],
 

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { workKinds } from '../../data/site';
 
 const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -15,7 +16,7 @@ const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.da
             <a href={`/work/${entry.id}/`}>{entry.data.title}</a>
           </h2>
           <p class="muted">
-            {entry.data.role}, {entry.data.period}
+            {workKinds[entry.data.kind]} · {entry.data.role}, {entry.data.period}
           </p>
           <p>{entry.data.summary}</p>
         </li>
